@@ -4803,48 +4803,48 @@ void GPAlgorithm2(ListOfString * SkeletonSourceCode,
 	strcpy(transplantWorkFolderNoSlash, transplantWorkFolderMainThread);
 	transplantWorkFolderNoSlash[strlen(transplantWorkFolderNoSlash) - 1] = 0;
 
-	for (int i = 0; i < NO_THREADS; i++) {
+	for (int i1 = 0; i1 < NO_THREADS; i1++) {
 		char * commandCp = (char *) malloc(2000 * sizeof(char));
 		sprintf(commandCp,
 				"cp -r %s %s-%d && cp %s %s-%d/graftIntTempOut.out && cp %s %s-%d/interfaceHeaderGlobalAndGraft.out && cp -r %s %s/TEMP-%d",
-				TransplantResultLocation, transplantResultLocationNoSlash, i,
-				GraftInterfaceTempOutput, transplantResultLocationNoSlash, i,
+				TransplantResultLocation, transplantResultLocationNoSlash, i1,
+				GraftInterfaceTempOutput, transplantResultLocationNoSlash, i1,
 				interfaceHeaderGlobalsAndGraftFunction,
-				transplantResultLocationNoSlash, i,
-				TXLTemporaryFolderMainThread, transplantWorkFolderNoSlash, i);
+				transplantResultLocationNoSlash, i1,
+				TXLTemporaryFolderMainThread, transplantWorkFolderNoSlash, i1);
 		int statusCp = system(commandCp);
 		if (statusCp != 0) {
 			printf("ERROR! copy for multithread");
 			fflush(stdout);
 		}
 
-		TransplantResultsLocations[i] = (char *) malloc(1000 * sizeof(char));
-		sprintf(TransplantResultsLocations[i], "%s-%d/",
-				transplantResultLocationNoSlash, i);
-		GraftInterfaces[i] = (char *) malloc(1000 * sizeof(char));
-		sprintf(GraftInterfaces[i], "%s-%d/graftIntTempOut.out",
-				transplantResultLocationNoSlash, i);
-		IntHeaderGlobalFcts[i] = (char *) malloc(1000 * sizeof(char));
-		sprintf(IntHeaderGlobalFcts[i],
+		TransplantResultsLocations[i1] = (char *) malloc(1000 * sizeof(char));
+		sprintf(TransplantResultsLocations[i1], "%s-%d/",
+				transplantResultLocationNoSlash, i1);
+		GraftInterfaces[i1] = (char *) malloc(1000 * sizeof(char));
+		sprintf(GraftInterfaces[i1], "%s-%d/graftIntTempOut.out",
+				transplantResultLocationNoSlash, i1);
+		IntHeaderGlobalFcts[i1] = (char *) malloc(1000 * sizeof(char));
+		sprintf(IntHeaderGlobalFcts[i1],
 				"%s-%d/interfaceHeaderGlobalAndGraft.out",
-				transplantResultLocationNoSlash, i);
-		TransplantedSourceFiles[i] = (char *) malloc(1000 * sizeof(char));
-		sprintf(TransplantedSourceFiles[i], "%s-%d/InterfaceWithCoreFeature.c",
-				transplantResultLocationNoSlash, i);
-		TransplantedHeaderFiles[i] = (char *) malloc(1000 * sizeof(char));
-		sprintf(TransplantedHeaderFiles[i], "%s-%d/InterfaceHeader.h",
-				transplantResultLocationNoSlash, i);
+				transplantResultLocationNoSlash, i1);
+		TransplantedSourceFiles[i1] = (char *) malloc(1000 * sizeof(char));
+		sprintf(TransplantedSourceFiles[i1], "%s-%d/InterfaceWithCoreFeature.c",
+				transplantResultLocationNoSlash, i1);
+		TransplantedHeaderFiles[i1] = (char *) malloc(1000 * sizeof(char));
+		sprintf(TransplantedHeaderFiles[i1], "%s-%d/InterfaceHeader.h",
+				transplantResultLocationNoSlash, i1);
 
-		TXLTemporaryFolders[i] = (char *) malloc(1000 * sizeof(char));
-		sprintf(TXLTemporaryFolders[i], "%s/TEMP-%d/",
-				transplantWorkFolderNoSlash, i);
+		TXLTemporaryFolders[i1] = (char *) malloc(1000 * sizeof(char));
+		sprintf(TXLTemporaryFolders[i1], "%s/TEMP-%d/",
+				transplantWorkFolderNoSlash, i1);
 
-		HostSymbolTableS[i] = copySymbolTableList(HostSymbolTable);
-		SkeletonSourceCodeS[i] = copyCompleteListOfString(SkeletonSourceCode);
-		SkeletonLOCsArrayS[i] = copyArrayOfStrings(SkeletonLOCsArray);
-		ListOfDependenciesForStatementsS[i] = copyDependencyList(
+		HostSymbolTableS[i1] = copySymbolTableList(HostSymbolTable);
+		SkeletonSourceCodeS[i1] = copyCompleteListOfString(SkeletonSourceCode);
+		SkeletonLOCsArrayS[i1] = copyArrayOfStrings(SkeletonLOCsArray);
+		ListOfDependenciesForStatementsS[i1] = copyDependencyList(
 				ListOfDependenciesForStatements);
-		dependencyListForAbstractS[i] = copyDependencyListWithID(
+		dependencyListForAbstractS[i1] = copyDependencyListWithID(
 				dependencyListForAbstract);
 
 		free(commandCp);

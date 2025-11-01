@@ -2538,8 +2538,8 @@ void readListDeclarationByType(ListOfString ** head, ListOfString * listOfMarker
     int nMarkers = countElementsInListOfString(auxMarkers);
     char **str = NULL;
     str = (char **) malloc(n * sizeof(char *));
-    for (int i = 0; i < nMarkers; i++) {
-        str[i] = (char *) malloc(100 * sizeof(char));
+    for (int i1 = 0; i1 < nMarkers; i1++) {
+        str[i1] = (char *) malloc(100 * sizeof(char));
     }
 
     //for (int i = 0; i < nMarkers; i++) {
@@ -2551,8 +2551,8 @@ void readListDeclarationByType(ListOfString ** head, ListOfString * listOfMarker
     }
 
 
-    for (int i = 0; i < nMarkers; i++) {
- //       printf("%d - %s\n", i,str[i]);
+    for (int i2 = 0; i2 < nMarkers; i2++) {
+ //       printf("%d - %s\n", i2,str[i2]);
 
     }
 
@@ -2601,11 +2601,11 @@ void readListDeclarationByType(ListOfString ** head, ListOfString * listOfMarker
         printf("%s\n",str[i]);
     }*/
 
-    for (int i = 0; i < nMarkers; i++) {
-        char* temp1 = (char *) malloc((strlen(str[i]) + 10) * sizeof (char *));
-        //strcpy(temp1, str[i]);
-        sprintf(temp1, "%s%s */", type, str[i]);
-        //if(str[i] == str[i+1])
+    for (int i3 = 0; i3 < nMarkers; i3++) {
+        char* temp1 = (char *) malloc((strlen(str[i3]) + 10) * sizeof (char *));
+        //strcpy(temp1, str[i3]);
+        sprintf(temp1, "%s%s */", type, str[i3]);
+        //if(str[i3] == str[i3+1])
             addNewString(head, temp1);
     }
     free(str);

@@ -411,29 +411,29 @@ ListOfString * reverseListOfFunctions(ListOfFunctionSourceFile * head) {
         function[i] = (char*) malloc(100 * sizeof(char));
         file[i] = (char*) malloc(100 * sizeof(char));
     }
-    for (int i = 0; i < n; i++) {
-        strcpy(function[i], head->functionName);
-        strcpy(file[i], head->sourceFile);
+    for (int i1 = 0; i1 < n; i1++) {
+        strcpy(function[i1], head->functionName);
+        strcpy(file[i1], head->sourceFile);
         head = head->next;
     }
     char* temp;
     char* tempFile;
-    for (int i = 0; i < j; i++) {
-        temp = function[i];
-        function[i] = function[j];
+    for (int i2 = 0; i2 < j; i2++) {
+        temp = function[i2];
+        function[i2] = function[j];
         function[j] = temp;
 
-        tempFile = file[i];
-        file[i] = file[j];
+        tempFile = file[i2];
+        file[i2] = file[j];
         file[j] = tempFile;
         j--;
     }
 
-    for (int i = 0; i < n; i++) {
-        char* function1 = (char *) malloc((strlen(function[i]) + 1) * sizeof (char *));
-        strcpy(function1, function[i]);
-        char* file1 = (char *) malloc((strlen(file[i]) + 1) * sizeof (char *));
-        strcpy(file1, file[i]);
+    for (int i3 = 0; i3 < n; i3++) {
+        char* function1 = (char *) malloc((strlen(function[i3]) + 1) * sizeof (char *));
+        strcpy(function1, function[i3]);
+        char* file1 = (char *) malloc((strlen(file[i3]) + 1) * sizeof (char *));
+        strcpy(file1, file[i3]);
         addNewFunctionSourceFile(&newHead, function1, file1);
     }
     free(function);

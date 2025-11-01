@@ -114,8 +114,8 @@ void extractCoreFunctionality(char * graftMethod, char * graftFileFullPath,
         count++;
 	}
 	FILE *fout = fopen(resultFileFullPath, "w");
-	for (long int i = 0; i < n; i++) {
-		fprintf(fout, "%s", listOfFiles[i]);
+	for (long int i1 = 0; i1 < n; i1++) {
+		fprintf(fout, "%s", listOfFiles[i1]);
 	}
 	fclose(fout);
 	/*FILE * sourceFileName = fopen(sourceFiles, "w");
@@ -173,8 +173,8 @@ void extractCoreFunctionality(char * graftMethod, char * graftFileFullPath,
 	fclose(fin);
 
 	//free memory
-	for (long int i = 0; i < 10000000; i++) {
-		free(listOfFiles[i]);
+	for (long int i2 = 0; i2 < 10000000; i2++) {
+		free(listOfFiles[i2]);
 	}
 
 	free(listOfFiles);

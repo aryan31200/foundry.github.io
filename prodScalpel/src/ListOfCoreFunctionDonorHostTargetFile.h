@@ -11,10 +11,12 @@
 extern "C" {
 #endif
 
-    struct listOfCoreFunctionDonorHostTargetFile {
+    struct listOfCoreFunctionDonorTargetFile {
         char * coreFunctionName;
         char * donorTargetFile;
         char * hostTargetFile;
+        char * functionName;
+        char * sourceFile;
         struct listOfCoreFunctionDonorTargetFile * next;
     };
 
@@ -28,9 +30,9 @@ extern "C" {
     
     void printAListOfCoreFunctionDonorHostTargetFile(ListOfCoreFunctionDonorTargetFile * head, char * outputFile);
     
-    int searchForFunction(ListOfCoreFunctionDonorTargetFile * head, char * searchedFunctionName);
+    // int searchForFunction(ListOfCoreFunctionDonorTargetFile * head, char * searchedFunctionName);
     
-    int countElementsInListOfFunctionsSourceFile(ListOfCoreFunctionDonorTargetFile * head);
+    // int countElementsInListOfFunctionsSourceFile(ListOfCoreFunctionDonorTargetFile * head);
 
 
 #ifdef	__cplusplus

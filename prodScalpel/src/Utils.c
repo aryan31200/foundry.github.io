@@ -501,8 +501,8 @@ int isValidFuncitonName(char *data)
 
     char c;
 
-    for (int i = 0; i < strlen(data); ++i) {
-        if (!isalnum(data[i])) {
+    for (int i1 = 0; i1 < strlen(data); ++i1) {
+        if (!isalnum(data[i1])) {
             return 1;
         }
     }

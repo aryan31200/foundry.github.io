@@ -23,14 +23,14 @@ void freeListOfCoreFunctionDonoHostTargetFile(ListOfCoreFunctionDonorTargetFile 
     (* head) = NULL; //just in case...
 }
 
-void addNewCoreFunctionDonorHostTargetFile(ListOfCoreFunctionDonorHostTargetFile ** head, char * functionName, char * sourceFile, char * hostTargetFile) {
+void addNewCoreFunctionDonorHostTargetFile(ListOfCoreFunctionDonorTargetFile ** head, char * functionName, char * sourceFile, char * hostTargetFile) {
     ListOfCoreFunctionDonorTargetFile * newEl = (ListOfCoreFunctionDonorTargetFile *) malloc(1 * sizeof (ListOfCoreFunctionDonorTargetFile));
     newEl->functionName = (char *) malloc((strlen(functionName) + 1) * sizeof (char *));
     newEl->sourceFile = (char *) malloc((strlen(sourceFile) + 1) * sizeof (char *));
     newEl->hostTargetFile = (char *) malloc((strlen(sourceFile) + 1) * sizeof (char *));
     strcpy(newEl->functionName, functionName);
     strcpy(newEl->sourceFile, sourceFile);
-    strcpy(newEl->hostTargetFile, hostTaregetFile);
+    strcpy(newEl->hostTargetFile, hostTargetFile);
     newEl->next = NULL;
     if (* head == NULL) {
         * head = newEl;
@@ -92,32 +92,32 @@ void printAListOfCoreFunctionDonorHostTargetFile(ListOfCoreFunctionDonorTargetFi
     fclose(fout);
 }
 
-int searchForFunction(ListOfCoreFunctionDonorTargetFile * head, char * searchedFunctionName) {
-    while (head) {
-        if (!strcmp(head->functionName, searchedFunctionName)) {
-            return 1;
-        }
-        head = head->next;
-    }
-    return 0;
-}
+// int searchForFunction(ListOfCoreFunctionDonorTargetFile * head, char * searchedFunctionName) {
+//     while (head) {
+//         if (!strcmp(head->functionName, searchedFunctionName)) {
+//             return 1;
+//         }
+//         head = head->next;
+//     }
+//     return 0;
+// }
 
-int countElementsInListOfFunctionsSourceFile(ListOfCoreFunctionDonorTargetFile * head) {
-    int count = 0;
-    while (head) {
-        head = head->next;
-        count++;
-    }
-    return count;
-}
+// int countElementsInListOfFunctionsSourceFile(ListOfCoreFunctionDonorTargetFile * head) {
+//     int count = 0;
+//     while (head) {
+//         head = head->next;
+//         count++;
+//     }
+//     return count;
+// }
 
 
-int searchFunctionInListOfFunctionsSourceFile (ListOfCoreFunctionDonorTargetFile * head, char * searchedFunctionName){
-    while(head){
-        if(!strcmp(head->functionName, searchedFunctionName)){
-            return 1;
-        }
-        head = head->next;
-    }
-    return 0;
-}
+// int searchFunctionInListOfFunctionsSourceFile (ListOfCoreFunctionDonorTargetFile * head, char * searchedFunctionName){
+//     while(head){
+//         if(!strcmp(head->functionName, searchedFunctionName)){
+//             return 1;
+//         }
+//         head = head->next;
+//     }
+//     return 0;
+// }

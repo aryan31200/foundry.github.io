@@ -629,21 +629,21 @@ ListOfString * reverseListOfString(ListOfString * head) {
     for (int i = 0; i < n; i++) {
         str[i] = (char*) malloc(100 * sizeof(char));
     }
-    for (int i = 0; i < n; i++) {
-        strcpy(str[i], head->el);
+    for (int i1 = 0; i1 < n; i1++) {
+        strcpy(str[i1], head->el);
         head = head->next;
     }
     char* temp;
-    for (int i = 0; i < j; i++) {
-        temp = str[i];
-        str[i] = str[j];
+    for (int i2 = 0; i2 < j; i2++) {
+        temp = str[i2];
+        str[i2] = str[j];
         str[j] = temp;
         j--;
     }
 
-    for (int i = 0; i < n; i++) {
-        char* temp1 = (char *) malloc((strlen(str[i]) + 1) * sizeof (char *));
-        strcpy(temp1, str[i]);
+    for (int i3 = 0; i3 < n; i3++) {
+        char* temp1 = (char *) malloc((strlen(str[i3]) + 1) * sizeof (char *));
+        strcpy(temp1, str[i3]);
         addNewString(&newHead, temp1);
     }
     free(str);

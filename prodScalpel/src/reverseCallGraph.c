@@ -30,8 +30,8 @@ void dfsR(struct Graph* graph, int vertex);
 char ** completeCallGraphs(char ** CallGraph, int n, int * newL) {
 	char ** NewCallGraph = NULL;
 	NewCallGraph = (char**) malloc(100000 * sizeof(char*));
-	for (int i = 0; i < 100000; i++) {
-		NewCallGraph[i] = (char*) malloc(4000 * sizeof(char));
+	for (int i1 = 0; i1 < 100000; i1++) {
+		NewCallGraph[i1] = (char*) malloc(4000 * sizeof(char));
 	}
 	int NoOfSpaces = 0;
 	int k = 1;
@@ -428,8 +428,8 @@ void generateCalledFunctionsListWithCFLOW( char * allFuncFileInHost, char * graf
 
     char **listOfSourceFiles = NULL;
     listOfSourceFiles = (char **) malloc(60000 * sizeof(char *));
-    for (int i = 0; i < 59999; i++) {
-        listOfSourceFiles[i] = (char *) malloc(400 * sizeof(char));
+    for (int i2 = 0; i2 < 59999; i2++) {
+        listOfSourceFiles[i2] = (char *) malloc(400 * sizeof(char));
     }
     //char listOfSourceFiles[3000][200];
     int countFiles = 0;
@@ -437,8 +437,8 @@ void generateCalledFunctionsListWithCFLOW( char * allFuncFileInHost, char * graf
     //char listOfCalledFunctions[3000][200];
     char **listOfCalledFunctions = NULL;
     listOfCalledFunctions = (char **) malloc(60000 * sizeof(char *));
-    for (int i = 0; i < 59999; i++) {
-        listOfCalledFunctions[i] = (char *) malloc(400 * sizeof(char));
+    for (int i3 = 0; i3 < 59999; i3++) {
+        listOfCalledFunctions[i3] = (char *) malloc(400 * sizeof(char));
     }
 
     int coreFunctionFound = 0;
